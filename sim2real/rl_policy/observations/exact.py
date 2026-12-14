@@ -16,26 +16,41 @@ from typing import Any, Dict
 import numpy as np
 import torch
 from any4hdmi.dataset.interpolation import interpolate_qpos_qvel_packed_torch
-from any4hdmi.dataset.loading import resolve_dataset_context, resolve_source_fps
+from any4hdmi.dataset.loading import (
+    resolve_dataset_context,
+    resolve_input_paths,
+    resolve_source_fps,
+)
 
 from sim2real.rl_policy.observations.base import Observation
+
+DEFAULT_MOTION_TARGET_FPS = 50
 
 
 def _motion_holder(env: Any) -> Any:
     """Return the object owning motion_dataset/motion_length across runtimes."""
     if hasattr(env, "motion_dataset"):
         return env
-    return env.state_processor
+    state_processor = getattr(env, "state_processor", None)
+    if state_processor is not None and hasattr(state_processor, "motion_dataset"):
+        return state_processor
+    backend = getattr(
+        env,
+        "motion_backend",
+        getattr(state_processor, "motion_backend", None),
+    )
+    raise ValueError(
+        "exact.motion_goal requires motion_backend='npz' with a loaded motion_dataset, "
+        f"got motion_backend={backend!r}"
+    )
 
 
 def _resolve_target_fps(holder: Any) -> int:
+    """Match the 50 Hz target FPS used by MotionDataset.create_from_path."""
     explicit = getattr(holder, "motion_target_fps", None)
     if explicit is not None:
         return int(explicit)
-    dt_s = holder.motion_config.get("motion_dt_s")
-    if dt_s is not None and float(dt_s) > 0.0:
-        return int(round(1.0 / float(dt_s)))
-    return 50
+    return DEFAULT_MOTION_TARGET_FPS
 
 
 def _inverse_rotate(root_quat_wxyz: np.ndarray, vectors: np.ndarray) -> np.ndarray:
@@ -67,9 +82,18 @@ def _relative_rot6d(root_quat_wxyz: np.ndarray, ref_quats_wxyz: np.ndarray) -> n
 
 
 def _free_root_velocity(holder: Any) -> np.ndarray:
-    """Resample free-joint world translation velocity at the motion target FPS."""
-    clip = Path(holder.motion_config["motion_path"])
-    context = resolve_dataset_context([clip])
+    """Resample free-joint world translation velocity at the motion dataset FPS."""
+    import sim2real
+
+    motion_path = holder.motion_config.get("motion_path")
+    if not motion_path:
+        raise ValueError("exact.motion_goal requires motion.motion_path for npz playback")
+    base_dir = Path(sim2real.__file__).parent.parent
+    input_paths = resolve_input_paths(base_dir, motion_path)
+    context = resolve_dataset_context(input_paths)
+    if context.dataset_kind != "any4hdmi" or context.manifest is None or not context.motion_paths:
+        raise ValueError(f"Unsupported motion dataset for exact.motion_goal: {motion_path}")
+    clip = context.motion_paths[0]
     if context.manifest["qpos_names"][:3] != ["root_tx", "root_ty", "root_tz"]:
         raise ValueError(f"Unexpected free-joint translation order: {clip}")
     source_fps = resolve_source_fps(context.manifest)
@@ -152,7 +176,7 @@ class motion_goal(Observation, namespace="exact"):
         holder = self.holder
         state = self.state_processor
         preview = holder.motion_data
-        times = np.minimum(holder.motion_t[0] + holder.motion_future_steps, int(holder.motion_length) - 1)
+        paused = bool(getattr(self.env, "state_dict", {}).get("paused", False))
         joints = np.concatenate(
             (preview.joint_pos[0][:, self.indices], preview.joint_vel[0][:, self.indices]),
             axis=-1,
@@ -161,7 +185,14 @@ class motion_goal(Observation, namespace="exact"):
             state.root_quat_w,
             preview.body_quat_w[0, :, self.pelvis].astype(np.float32),
         )
-        velocity = _inverse_rotate(state.root_quat_w, self.root_velocity[times])
+        if paused:
+            velocity = np.zeros((len(holder.motion_future_steps), 3), dtype=np.float32)
+        else:
+            times = np.minimum(
+                holder.motion_t[0] + holder.motion_future_steps,
+                int(holder.motion_length) - 1,
+            )
+            velocity = _inverse_rotate(state.root_quat_w, self.root_velocity[times])
         return np.concatenate((joints.ravel(), rotation.ravel(), velocity.ravel())).astype(
             np.float32
         )[None]
