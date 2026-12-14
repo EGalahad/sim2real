@@ -32,6 +32,7 @@ LINKS = {
     "nablamimic_repro": "https://github.com/OamIcs/NablaMimic",
     "blinkmimic_repro": "https://github.com/fuyichen0725/blinkmimic",
     "xmimic_repro": "https://github.com/nico-bohlinger/xmimic",
+    "exact": "https://github.com/qinghuan0/EXACT",
 }
 POLICY_ORDER = (
     "partymimic_mlp",
@@ -54,6 +55,7 @@ POLICY_ORDER = (
     "nablamimic_repro",
     "blinkmimic_repro",
     "xmimic_repro",
+    "exact",
 )
 
 

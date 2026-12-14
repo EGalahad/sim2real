@@ -5,6 +5,7 @@ from .grit import *
 from .holomotion import *
 from .bfm_zero import *
 from .common import *
+from .exact import *
 from .humanoid_gpt import *
 from .motion import *
 from .mimic_lite import *

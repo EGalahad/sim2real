@@ -363,5 +363,21 @@
     ],
     "derivation": "50 min x 1 GPU / 60 = 0.8333 GPU hours.",
     "notes": "Retrained by the PartyMimic authors with the method's public code on the PartyMimic 10,745-clip G1 library, one RTX 4090, seed 0; not an official release of the original authors."
+  },
+  "exact": {
+    "display_name": "EXACT",
+    "value_gpu_hours": null,
+    "status": "not_reported",
+    "confidence": "unknown",
+    "policy_family_match": "exact public release (EXACT v1.0)",
+    "authoritative_sources": [
+      {
+        "kind": "official_repo",
+        "url": "https://github.com/qinghuan0/EXACT",
+        "fact": "Public repository publishes the ONNX deployment bundle, observation adapter, and MotionDecode receipts; training GPU-hours are not yet disclosed in a public paper or README."
+      }
+    ],
+    "derivation": "not allowed; leave blank until an authoritative public training-compute disclosure is published.",
+    "notes": "Evaluated with CPU ONNX Runtime on the frozen MotionDecode G1 subsets (seed 0, initial_pause_s=0.0, root convention initial_xy_yaw_aligned_endpoint_xyz_v1)."
   }
 }

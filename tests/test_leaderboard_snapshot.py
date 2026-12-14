@@ -20,8 +20,8 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 20
-    assert len(page) == 20
+    assert len(source) == 21
+    assert len(page) == 21
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
@@ -32,6 +32,7 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         "nablamimic_repro",
         "blinkmimic_repro",
         "xmimic_repro",
+        "exact",
     } <= {row["key"] for row in page}
     assert [row["key"] for row in page][:3] == ["partymimic_mlp", "supermimic_repro", "mimic_lite_v1_1"]
     assert {row["key"] for row in page} <= {
@@ -103,3 +104,15 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     heft = next(row for row in page if row["key"] == "heft")
     assert heft["metrics"]["gpuHours"]["mean"] == 116.01
     assert heft["metrics"]["gpuHours"]["sourceUrl"] == "https://heft.axell.top/"
+
+    exact = next(row for row in page if row["key"] == "exact")
+    assert exact["name"] == "EXACT"
+    assert exact["url"] == "https://github.com/qinghuan0/EXACT"
+    assert math.isclose(exact["metrics"]["progress"]["datasets"]["locomotion"], 100.0)
+    assert math.isclose(exact["metrics"]["progress"]["datasets"]["manipulation"], 100.0)
+    assert math.isclose(
+        exact["metrics"]["globalRoot"]["datasets"]["locomotion"],
+        float(motiondecode["exact", "locomotion"]["global_root_m"]),
+    )
+    assert exact["metrics"]["gpuHours"]["mean"] is None
+    assert all(exact["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
