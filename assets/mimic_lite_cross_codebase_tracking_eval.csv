@@ -19,3 +19,8 @@ supermimic_repro,SuperMimic (repro.),,,,,,,,,,,,,,,,,,,,,,,,,,,,,1.65,https://gi
 nablamimic_repro,NablaMimic (repro.),,,,,,,,,,,,,,,,,,,,,,,,,,,,,2.0,https://github.com/Roboparty/PartyMimic#readme
 blinkmimic_repro,BlinkMimic (repro.),,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.9833333333333333,https://github.com/Roboparty/PartyMimic#readme
 xmimic_repro,XMimic (repro.),,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.8333333333333334,https://github.com/Roboparty/PartyMimic#readme
+cartan_mimic_pro,CartanMimic-Pro,,,,,,,,,,,,,,,,,,,,,,,,,,,,,7.256,https://github.com/EGalahad/sim2real/pull/19
+cartan_mimic,CartanMimic,,,,,,,,,,,,,,,,,,,,,,,,,,,,,4.672,https://github.com/EGalahad/sim2real/pull/19
+cartan_mimic_guard,CartanMimic-Guard,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2.958,https://github.com/EGalahad/sim2real/pull/19
+cartan_mimic_lite,CartanMimic-Lite,,,,,,,,,,,,,,,,,,,,,,,,,,,,,2.759,https://github.com/EGalahad/sim2real/pull/19
+cartan_mimic_laptop,CartanMimic-Laptop,,,,,,,,,,,,,,,,,,,,,,,,,,,,,4.741,https://github.com/EGalahad/sim2real/pull/19
