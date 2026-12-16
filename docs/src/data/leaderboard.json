@@ -528,6 +528,182 @@
     }
   },
   {
+    "key": "heft_harness",
+    "name": "HEFT-Harness",
+    "url": "https://github.com/Axellwppr/motion_tracking/tree/sim-to-real-harness/sim2real/config/g1/ckpts/G1_Harness",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 22.99900318030268,
+          "manipulation": 28.821479878388345,
+          "ground": 57.0285621099174,
+          "dance": 32.36643299460411,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.06480900449678302,
+          "manipulation": 0.07842667144723237,
+          "ground": 0.18279227477808793,
+          "dance": 0.10949052702635527,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.24302661965146183,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": null,
+        "sourceUrl": null
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 23.118004808202386,
+          "manipulation": 32.897966739255935,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.06838965285569429,
+          "manipulation": 0.08014832832850516,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9529954716642646,
+          "manipulation": 1.9319354428444573,
+          "ground": 1.8112505042875353,
+          "dance": 1.852484002578199,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 99.11010462577414,
+          "dance": 98.86054841897233,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "anchor_1",
+    "name": "Anchor 1",
+    "url": "https://github.com/ArchonRobotics/anchor",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 28.015669248998165,
+          "manipulation": 30.19843529909849,
+          "ground": 103.77312138055763,
+          "dance": 43.899047607555985,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.12907748855650425,
+          "manipulation": 0.1380853888889154,
+          "ground": 0.4031046664963166,
+          "dance": 0.22351622842252256,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.42971702731207884,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": null,
+        "sourceUrl": null
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 31.94609757047147,
+          "manipulation": 39.35323725454509,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.09991799364797771,
+          "manipulation": 0.09028334791461627,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.8419822897856684,
+          "manipulation": 1.8114413423745725,
+          "ground": 1.1659128516183372,
+          "dance": 1.555230820846075,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 99.28756476683938,
+          "manipulation": 100.0,
+          "ground": 80.21563422495711,
+          "dance": 98.8389328063241,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
     "key": "holomotion",
     "name": "HoloMotion",
     "url": "https://github.com/HorizonRobotics/HoloMotion",

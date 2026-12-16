@@ -33,6 +33,7 @@ class heft_policy_obs(motion_obs, namespace="heft"):
         joint_names: Sequence[str] | None = None,
         root_body_name: str = "pelvis",
         boot_indicator_max: int = 25,
+        target_joint_include_diff: bool = True,
         **kwargs: Any,
     ) -> None:
         resolved_joint_names = (
@@ -76,6 +77,7 @@ class heft_policy_obs(motion_obs, namespace="heft"):
         if self.boot_indicator_max <= 0:
             raise ValueError(f"boot_indicator_max must be positive, got {self.boot_indicator_max}")
         self._boot_indicator_value = self.boot_indicator_max
+        self.target_joint_include_diff = bool(target_joint_include_diff)
 
         if len(self.joint_names) != 29:
             raise ValueError(f"HEFT G1 tracking expects 29 joints, got {len(self.joint_names)}")
@@ -104,7 +106,23 @@ class heft_policy_obs(motion_obs, namespace="heft"):
             (self.prev_action_steps, len(self.joint_names)),
             dtype=np.float32,
         )
-        self._obs = np.zeros((1, self.OBS_DIM), dtype=np.float32)
+        n_fut = int(self.future_steps.size)
+        n_joints = len(self.joint_names)
+        self._obs_dim = (
+            1
+            + (n_fut - 1) * 3
+            + n_fut * 6
+            + (3 if self.INCLUDE_COMPLIANCE_FLAG else 0)
+            + n_fut * n_joints * (2 if self.target_joint_include_diff else 1)
+            + n_fut
+            + n_fut * 3
+            + len(self.root_angvel_history_steps) * 3
+            + len(self.projected_gravity_history_steps) * 3
+            + len(self.joint_pos_history_steps) * n_joints
+            + len(self.joint_vel_history_steps) * n_joints
+            + self.prev_action_steps * n_joints
+        )
+        self._obs = np.zeros((1, self._obs_dim), dtype=np.float32)
 
     def reset(self) -> None:
         super().reset()
@@ -187,14 +205,17 @@ class heft_policy_obs(motion_obs, namespace="heft"):
         rot6d = rel_rot[:, :, :2].transpose(0, 2, 1).reshape(-1).astype(np.float32)
         command = np.concatenate([pos_diff_b.reshape(-1), rot6d], axis=0)
 
-        cur_joint_pos = self._current_joint_pos().reshape(1, -1)
-        target_joint = np.concatenate(
-            [
-                ref_joint_pos.reshape(-1),
-                (ref_joint_pos - cur_joint_pos).reshape(-1),
-            ],
-            axis=0,
-        ).astype(np.float32)
+        if self.target_joint_include_diff:
+            cur_joint_pos = self._current_joint_pos().reshape(1, -1)
+            target_joint = np.concatenate(
+                [
+                    ref_joint_pos.reshape(-1),
+                    (ref_joint_pos - cur_joint_pos).reshape(-1),
+                ],
+                axis=0,
+            ).astype(np.float32)
+        else:
+            target_joint = ref_joint_pos.reshape(-1).astype(np.float32)
 
         down = np.broadcast_to(
             np.asarray([[0.0, 0.0, -1.0]], dtype=np.float32),
@@ -242,8 +263,8 @@ class heft_policy_obs(motion_obs, namespace="heft"):
             list(self._build_obs_parts().values()),
             axis=0,
         ).astype(np.float32)
-        if obs.shape[0] != self.OBS_DIM:
-            raise ValueError(f"HEFT G1 tracking obs dim mismatch: {obs.shape[0]} != {self.OBS_DIM}")
+        if obs.shape[0] != self._obs_dim:
+            raise ValueError(f"HEFT G1 tracking obs dim mismatch: {obs.shape[0]} != {self._obs_dim}")
         return obs
 
     def compute(self) -> np.ndarray:

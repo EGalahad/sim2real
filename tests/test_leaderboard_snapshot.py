@@ -20,12 +20,14 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 25
-    assert len(page) == 25
+    assert len(source) == 27
+    assert len(page) == 27
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
         "mimic_lite_roa",
+        "heft_harness",
+        "anchor_1",
         "grit_v0_0_1",
         "partymimic_mlp",
         "supermimic_repro",
@@ -108,6 +110,26 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     heft = next(row for row in page if row["key"] == "heft")
     assert heft["metrics"]["gpuHours"]["mean"] == 116.01
     assert heft["metrics"]["gpuHours"]["sourceUrl"] == "https://heft.axell.top/"
+
+    heft_harness = next(row for row in page if row["key"] == "heft_harness")
+    assert heft_harness["name"] == "HEFT-Harness"
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["locomotion"], 22.99900318030268)
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["manipulation"], 28.821479878388345)
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["ground"], 57.0285621099174)
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["dance"], 32.36643299460411)
+    assert math.isclose(heft_harness["metrics"]["globalRoot"]["datasets"]["locomotion"], 0.24302661965146183)
+    assert heft_harness["metrics"]["gpuHours"]["mean"] is None
+    assert all(heft_harness["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    anchor_1 = next(row for row in page if row["key"] == "anchor_1")
+    assert anchor_1["name"] == "Anchor 1"
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["locomotion"], 28.015669248998166)
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["manipulation"], 30.19843529909849)
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["ground"], 103.77312138055762)
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["dance"], 43.89904760755599)
+    assert math.isclose(anchor_1["metrics"]["globalRoot"]["datasets"]["locomotion"], 0.42971702731207884)
+    assert anchor_1["metrics"]["gpuHours"]["mean"] is None
+    assert all(anchor_1["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
 
     cartan_expected = {
         "cartan_mimic_pro": (
