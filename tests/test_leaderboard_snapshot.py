@@ -20,8 +20,8 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 27
-    assert len(page) == 27
+    assert len(source) == 28
+    assert len(page) == 28
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
@@ -39,6 +39,7 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         "cartan_mimic_guard",
         "cartan_mimic_lite",
         "cartan_mimic_laptop",
+        "exact",
     } <= {row["key"] for row in page}
     assert [row["key"] for row in page][:3] == ["partymimic_mlp", "supermimic_repro", "mimic_lite_v1_1"]
     assert {row["key"] for row in page} <= {
@@ -189,3 +190,15 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         assert math.isclose(entry["metrics"]["gpuHours"]["mean"], gpu_h)
         assert entry["metrics"]["gpuHours"]["sourceUrl"] == "https://github.com/EGalahad/sim2real/pull/19"
         assert all(entry["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    exact = next(row for row in page if row["key"] == "exact")
+    assert exact["name"] == "EXACT"
+    assert exact["url"] == "https://github.com/qinghuan0/EXACT"
+    assert math.isclose(exact["metrics"]["progress"]["datasets"]["locomotion"], 100.0)
+    assert math.isclose(exact["metrics"]["progress"]["datasets"]["manipulation"], 100.0)
+    assert math.isclose(
+        exact["metrics"]["globalRoot"]["datasets"]["locomotion"],
+        float(motiondecode["exact", "locomotion"]["global_root_m"]),
+    )
+    assert exact["metrics"]["gpuHours"]["mean"] is None
+    assert all(exact["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
