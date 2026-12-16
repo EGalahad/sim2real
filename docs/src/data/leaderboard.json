@@ -528,6 +528,182 @@
     }
   },
   {
+    "key": "heft_harness",
+    "name": "HEFT-Harness",
+    "url": "https://github.com/Axellwppr/motion_tracking/tree/sim-to-real-harness/sim2real/config/g1/ckpts/G1_Harness",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 22.99900318030268,
+          "manipulation": 28.821479878388345,
+          "ground": 57.0285621099174,
+          "dance": 32.36643299460411,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.06480900449678302,
+          "manipulation": 0.07842667144723237,
+          "ground": 0.18279227477808793,
+          "dance": 0.10949052702635527,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.24302661965146183,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": null,
+        "sourceUrl": null
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 23.118004808202386,
+          "manipulation": 32.897966739255935,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.06838965285569429,
+          "manipulation": 0.08014832832850516,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9529954716642646,
+          "manipulation": 1.9319354428444573,
+          "ground": 1.8112505042875353,
+          "dance": 1.852484002578199,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 99.11010462577414,
+          "dance": 98.86054841897233,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "anchor_1",
+    "name": "Anchor 1",
+    "url": "https://github.com/ArchonRobotics/anchor",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 28.015669248998165,
+          "manipulation": 30.19843529909849,
+          "ground": 103.77312138055763,
+          "dance": 43.899047607555985,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.12907748855650425,
+          "manipulation": 0.1380853888889154,
+          "ground": 0.4031046664963166,
+          "dance": 0.22351622842252256,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.42971702731207884,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": null,
+        "sourceUrl": null
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 31.94609757047147,
+          "manipulation": 39.35323725454509,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.09991799364797771,
+          "manipulation": 0.09028334791461627,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.8419822897856684,
+          "manipulation": 1.8114413423745725,
+          "ground": 1.1659128516183372,
+          "dance": 1.555230820846075,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 99.28756476683938,
+          "manipulation": 100.0,
+          "ground": 80.21563422495711,
+          "dance": 98.8389328063241,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
     "key": "holomotion",
     "name": "HoloMotion",
     "url": "https://github.com/HorizonRobotics/HoloMotion",
@@ -1752,6 +1928,446 @@
           "manipulation": 100.0,
           "ground": 86.58064267189306,
           "dance": 95.2163665311302,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "cartan_mimic_pro",
+    "name": "CartanMimic-Pro",
+    "url": "https://github.com/EGalahad/sim2real/pull/19",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 25.65747987246141,
+          "manipulation": 21.126462282457698,
+          "ground": 54.6327295092245,
+          "dance": 30.866482900455594,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.06703618920873851,
+          "manipulation": 0.053433079117288194,
+          "ground": 0.18031216164429983,
+          "dance": 0.1002189964056015,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.5646206939588515,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 7.256,
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/19"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 28.766883770003915,
+          "manipulation": 21.17014565737918,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.07707031341269613,
+          "manipulation": 0.06386050632378708,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9448278969146233,
+          "manipulation": 1.9353046765927635,
+          "ground": 1.7922170262523305,
+          "dance": 1.862175045468451,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 98.68297101449275,
+          "ground": 99.68998628257889,
+          "dance": 98.85066699604742,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "cartan_mimic",
+    "name": "CartanMimic",
+    "url": "https://github.com/EGalahad/sim2real/pull/19",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 24.927329795900732,
+          "manipulation": 20.652736614768703,
+          "ground": 60.67245484640201,
+          "dance": 31.824444932863113,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.0661885024048388,
+          "manipulation": 0.052643489674665034,
+          "ground": 0.20143298717836539,
+          "dance": 0.10372858848422765,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.46124486834523315,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 4.672,
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/19"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 27.972663147374988,
+          "manipulation": 22.361482920435567,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.07546012816019357,
+          "manipulation": 0.06484193168580532,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9487357373952967,
+          "manipulation": 1.9605670997107911,
+          "ground": 1.7743603398870351,
+          "dance": 1.8188673513408387,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 99.21369995176073,
+          "dance": 96.89848322722803,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "cartan_mimic_guard",
+    "name": "CartanMimic-Guard",
+    "url": "https://github.com/EGalahad/sim2real/pull/19",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 25.55520765017718,
+          "manipulation": 20.654384725882363,
+          "ground": 60.710447592039905,
+          "dance": 32.35520073212683,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.06690379497595131,
+          "manipulation": 0.052234007588898144,
+          "ground": 0.22034725211560727,
+          "dance": 0.10610489118844271,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.5748352395485998,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 2.958,
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/19"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 27.56902341498062,
+          "manipulation": 21.754692948888987,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.07357671104837209,
+          "manipulation": 0.0628978986448298,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9445837905320036,
+          "manipulation": 1.9590500902724182,
+          "ground": 1.7144882180995717,
+          "dance": 1.8215323190606267,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 97.17012496062164,
+          "dance": 97.2689022057886,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "cartan_mimic_lite",
+    "name": "CartanMimic-Lite",
+    "url": "https://github.com/EGalahad/sim2real/pull/19",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 24.984813458286226,
+          "manipulation": 20.67713198872904,
+          "ground": 61.25348638743162,
+          "dance": 32.47400778345764,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.06604686896316707,
+          "manipulation": 0.05255606576489905,
+          "ground": 0.21323433592915536,
+          "dance": 0.10646034236997366,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.4746222199184059,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 2.759,
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/19"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 27.84985473845154,
+          "manipulation": 22.375300410203636,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.07375041786581278,
+          "manipulation": 0.06177211948670447,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9470353641377791,
+          "manipulation": 1.959561619021059,
+          "ground": 1.7295331333600876,
+          "dance": 1.8405675729143467,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 97.89553479915303,
+          "dance": 98.40287517531557,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
+  },
+  {
+    "key": "cartan_mimic_laptop",
+    "name": "CartanMimic-Laptop",
+    "url": "https://github.com/EGalahad/sim2real/pull/19",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 27.080159389879555,
+          "manipulation": 22.478732687886804,
+          "ground": 73.16909031942487,
+          "dance": 36.41155115328729,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.07387328636832535,
+          "manipulation": 0.05971411375018457,
+          "ground": 0.355362710605065,
+          "dance": 0.1212356174364686,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.9024274787097515,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 4.741,
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/19"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 28.66493733599782,
+          "manipulation": 23.655609033691388,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.08234675242565573,
+          "manipulation": 0.06909855338744819,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9329542216746767,
+          "manipulation": 1.9474204998923128,
+          "ground": 1.4215988373795028,
+          "dance": 1.786966946022203,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 93.42226636469759,
+          "dance": 97.1369462338464,
           "lafan": null,
           "phuma": null,
           "root90": null

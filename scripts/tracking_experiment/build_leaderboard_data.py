@@ -22,6 +22,8 @@ LINKS = {
     "sonic_v1_1": "https://nvlabs.github.io/GEAR-SONIC/",
     "holomotion": "https://github.com/HorizonRobotics/HoloMotion",
     "heft": "https://heft.axell.top/",
+    "heft_harness": "https://github.com/Axellwppr/motion_tracking/tree/sim-to-real-harness/sim2real/config/g1/ckpts/G1_Harness",
+    "anchor_1": "https://github.com/ArchonRobotics/anchor",
     "teleopit": "https://github.com/BotRunner64/Teleopit",
     "humanoid_gpt": "https://github.com/GalaxyGeneralRobotics/Humanoid-GPT",
     "bfm_zero": "https://lecar-lab.github.io/BFM-Zero/",
@@ -32,6 +34,11 @@ LINKS = {
     "nablamimic_repro": "https://github.com/OamIcs/NablaMimic",
     "blinkmimic_repro": "https://github.com/fuyichen0725/blinkmimic",
     "xmimic_repro": "https://github.com/nico-bohlinger/xmimic",
+    "cartan_mimic_pro": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic_guard": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic_lite": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic_laptop": "https://github.com/EGalahad/sim2real/pull/19",
     "exact": "https://github.com/qinghuan0/EXACT",
 }
 POLICY_ORDER = (
@@ -41,6 +48,8 @@ POLICY_ORDER = (
     "mimic_lite_roa",
     "mimic_lite_ppo",
     "heft",
+    "heft_harness",
+    "anchor_1",
     "holomotion",
     "sonic_g1",
     "sonic_low_latency",
@@ -55,6 +64,11 @@ POLICY_ORDER = (
     "nablamimic_repro",
     "blinkmimic_repro",
     "xmimic_repro",
+    "cartan_mimic_pro",
+    "cartan_mimic",
+    "cartan_mimic_guard",
+    "cartan_mimic_lite",
+    "cartan_mimic_laptop",
     "exact",
 )
 

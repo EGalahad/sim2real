@@ -78,7 +78,15 @@ const defaultDatasets = new Set<DatasetKey>([
 const palette = [
   '#f1d36b', '#2f6236', '#5e9d5d', '#9eb875', '#d9826b', '#4f86a8', '#8b6bb1',
   '#d6a14d', '#4d8b7f', '#b96b71', '#7397bf', '#af8c72', '#7c9e52', '#6f6f6f', '#8a5a44',
+  '#c45a3b', '#2d7d9a', '#6d4c9c', '#b5892b', '#3a7d6c', '#a84d69', '#5678a6',
+  '#8c6d46', '#4f7a38', '#965d4f', '#3d5a80', '#7a8b55', '#a36b8e',
 ];
+
+function policyColor(index: number): string {
+  if (index < palette.length) return palette[index];
+  const hue = (index * 137.508) % 360;
+  return `hsl(${hue.toFixed(1)}, 42%, 52%)`;
+}
 
 function metricValue(row: Row, key: MetricKey, selectedDatasets: Set<DatasetKey>): number | null {
   if (key === 'gpuHours') return row.metrics.gpuHours.mean;
@@ -279,7 +287,7 @@ function drawComparison(
       const y = bottom - barHeight;
       ctx.fillStyle = '#171913';
       ctx.fillRect(x + 4, y + 5, barWidth, barHeight);
-      ctx.fillStyle = palette[rows.indexOf(row) % palette.length];
+      ctx.fillStyle = policyColor(rows.indexOf(row));
       ctx.fillRect(x, y, barWidth, barHeight);
       ctx.strokeStyle = '#171913';
       ctx.lineWidth = 1.5;
@@ -301,7 +309,7 @@ function drawComparison(
   policies.forEach((row, index) => {
     const x = legendLeft + (index % perRow) * legendCellWidth;
     const y = legendTop + Math.floor(index / perRow) * 30;
-    ctx.fillStyle = palette[rows.indexOf(row) % palette.length];
+    ctx.fillStyle = policyColor(rows.indexOf(row));
     ctx.fillRect(x, y - 13, 18, 18);
     ctx.strokeStyle = '#171913';
     ctx.strokeRect(x, y - 13, 18, 18);

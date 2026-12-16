@@ -20,18 +20,25 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 21
-    assert len(page) == 21
+    assert len(source) == 28
+    assert len(page) == 28
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
         "mimic_lite_roa",
+        "heft_harness",
+        "anchor_1",
         "grit_v0_0_1",
         "partymimic_mlp",
         "supermimic_repro",
         "nablamimic_repro",
         "blinkmimic_repro",
         "xmimic_repro",
+        "cartan_mimic_pro",
+        "cartan_mimic",
+        "cartan_mimic_guard",
+        "cartan_mimic_lite",
+        "cartan_mimic_laptop",
         "exact",
     } <= {row["key"] for row in page}
     assert [row["key"] for row in page][:3] == ["partymimic_mlp", "supermimic_repro", "mimic_lite_v1_1"]
@@ -104,6 +111,85 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     heft = next(row for row in page if row["key"] == "heft")
     assert heft["metrics"]["gpuHours"]["mean"] == 116.01
     assert heft["metrics"]["gpuHours"]["sourceUrl"] == "https://heft.axell.top/"
+
+    heft_harness = next(row for row in page if row["key"] == "heft_harness")
+    assert heft_harness["name"] == "HEFT-Harness"
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["locomotion"], 22.99900318030268)
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["manipulation"], 28.821479878388345)
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["ground"], 57.0285621099174)
+    assert math.isclose(heft_harness["metrics"]["bodyPos"]["datasets"]["dance"], 32.36643299460411)
+    assert math.isclose(heft_harness["metrics"]["globalRoot"]["datasets"]["locomotion"], 0.24302661965146183)
+    assert heft_harness["metrics"]["gpuHours"]["mean"] is None
+    assert all(heft_harness["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    anchor_1 = next(row for row in page if row["key"] == "anchor_1")
+    assert anchor_1["name"] == "Anchor 1"
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["locomotion"], 28.015669248998166)
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["manipulation"], 30.19843529909849)
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["ground"], 103.77312138055762)
+    assert math.isclose(anchor_1["metrics"]["bodyPos"]["datasets"]["dance"], 43.89904760755599)
+    assert math.isclose(anchor_1["metrics"]["globalRoot"]["datasets"]["locomotion"], 0.42971702731207884)
+    assert anchor_1["metrics"]["gpuHours"]["mean"] is None
+    assert all(anchor_1["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    cartan_expected = {
+        "cartan_mimic_pro": (
+            "CartanMimic-Pro",
+            25.65747987246141,
+            21.126462282457698,
+            54.6327295092245,
+            30.866482900455594,
+            0.5646206939588515,
+            7.256,
+        ),
+        "cartan_mimic": (
+            "CartanMimic",
+            24.927329795900732,
+            20.652736614768703,
+            60.67245484640201,
+            31.824444932863113,
+            0.46124486834523315,
+            4.672,
+        ),
+        "cartan_mimic_guard": (
+            "CartanMimic-Guard",
+            25.55520765017718,
+            20.654384725882363,
+            60.710447592039905,
+            32.35520073212683,
+            0.5748352395485998,
+            2.958,
+        ),
+        "cartan_mimic_lite": (
+            "CartanMimic-Lite",
+            24.984813458286226,
+            20.67713198872904,
+            61.25348638743162,
+            32.47400778345764,
+            0.4746222199184059,
+            2.759,
+        ),
+        "cartan_mimic_laptop": (
+            "CartanMimic-Laptop",
+            27.080159389879555,
+            22.478732687886804,
+            73.16909031942487,
+            36.41155115328729,
+            0.9024274787097515,
+            4.741,
+        ),
+    }
+    for key, (name, loc_mm, man_mm, grd_mm, dan_mm, root_m, gpu_h) in cartan_expected.items():
+        entry = next(row for row in page if row["key"] == key)
+        assert entry["name"] == name
+        assert math.isclose(entry["metrics"]["bodyPos"]["datasets"]["locomotion"], loc_mm)
+        assert math.isclose(entry["metrics"]["bodyPos"]["datasets"]["manipulation"], man_mm)
+        assert math.isclose(entry["metrics"]["bodyPos"]["datasets"]["ground"], grd_mm)
+        assert math.isclose(entry["metrics"]["bodyPos"]["datasets"]["dance"], dan_mm)
+        assert math.isclose(entry["metrics"]["globalRoot"]["datasets"]["locomotion"], root_m)
+        assert math.isclose(entry["metrics"]["gpuHours"]["mean"], gpu_h)
+        assert entry["metrics"]["gpuHours"]["sourceUrl"] == "https://github.com/EGalahad/sim2real/pull/19"
+        assert all(entry["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
 
     exact = next(row for row in page if row["key"] == "exact")
     assert exact["name"] == "EXACT"
