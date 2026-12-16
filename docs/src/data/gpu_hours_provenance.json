@@ -363,5 +363,85 @@
     ],
     "derivation": "50 min x 1 GPU / 60 = 0.8333 GPU hours.",
     "notes": "Retrained by the PartyMimic authors with the method's public code on the PartyMimic 10,745-clip G1 library, one RTX 4090, seed 0; not an official release of the original authors."
+  },
+  "cartan_mimic_pro": {
+    "display_name": "CartanMimic-Pro",
+    "value_gpu_hours": 7.256,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "private verification bundle (policy.onnx SHA-256 19e76966...25c9ff0a)",
+    "authoritative_sources": [
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/19",
+        "fact": "Measured wall-clock training time of 26,121.70 s (7.256 hours) for 30,000 iterations (615.4M simulation steps, 8,192 parallel environments) on one RTX PRO 6000 Blackwell (96 GB) over the 10,745-clip G1 library."
+      }
+    ],
+    "derivation": "26,121.70 s x 1 GPU / 3600 = 7.256 GPU hours.",
+    "notes": "Seed-0 flagship H384 checkpoint trained with CartanMetric (Cholesky-SPD world-model metric with multi-step latent consistency), CartanFrame (4-frame moving-frame lead error bypass with future gravity error), and CartanCurriculum local-segment difficulty allocation (35.14 MB ONNX, 1.474 ms single-thread CPU ORT P50)."
+  },
+  "cartan_mimic": {
+    "display_name": "CartanMimic",
+    "value_gpu_hours": 4.672,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "private verification bundle (policy.onnx SHA-256 5fc58fb4...bac04835)",
+    "authoritative_sources": [
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/19",
+        "fact": "Measured wall-clock training time of 16,820.05 s (4.672 hours) for 36,000 iterations (369.2M simulation steps, 4,096 parallel environments) on one RTX 4090 (48 GB) over the 10,745-clip G1 library."
+      }
+    ],
+    "derivation": "16,820.05 s x 1 GPU / 3600 = 4.672 GPU hours.",
+    "notes": "Seed-0 standard H256 checkpoint trained with CartanMetric, CartanFrame, and CartanCurriculum with zero deployment-side architecture overhead (27.68 MB ONNX, 1.094 ms single-thread CPU ORT P50)."
+  },
+  "cartan_mimic_guard": {
+    "display_name": "CartanMimic-Guard",
+    "value_gpu_hours": 2.958,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "private verification bundle (policy.onnx SHA-256 7e6df128...d1fb702c)",
+    "authoritative_sources": [
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/19",
+        "fact": "Measured wall-clock training time of 10,649.08 s (2.958 hours) for 24,000 iterations (246.0M simulation steps, 4,096 parallel environments) on one RTX 4090 (24 GB) over the 10,745-clip G1 library."
+      }
+    ],
+    "derivation": "10,649.08 s x 1 GPU / 3600 = 2.958 GPU hours.",
+    "notes": "Seed-0 H128 checkpoint incorporating the deployable CartanGuard manifold residual observer and residual gate inside the self-contained ONNX graph using the standard supermimic.* observation interface (26.16 MB ONNX, 0.951 ms single-thread CPU ORT P50)."
+  },
+  "cartan_mimic_lite": {
+    "display_name": "CartanMimic-Lite",
+    "value_gpu_hours": 2.759,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "private verification bundle (policy.onnx SHA-256 6ba58dd5...bfa3f327)",
+    "authoritative_sources": [
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/19",
+        "fact": "Measured wall-clock training time of 9,930.85 s (2.759 hours) for 24,000 iterations (246.0M simulation steps, 4,096 parallel environments) on one RTX 4090 (24 GB) over the 10,745-clip G1 library."
+      }
+    ],
+    "derivation": "9,930.85 s x 1 GPU / 3600 = 2.759 GPU hours.",
+    "notes": "Seed-1 lightweight H128 checkpoint trained in 2.759 GPU hours on a single 24 GB RTX 4090 with zero deployment-side overhead (22.91 MB ONNX, 0.885 ms single-thread CPU ORT P50)."
+  },
+  "cartan_mimic_laptop": {
+    "display_name": "CartanMimic-Laptop",
+    "value_gpu_hours": 4.741,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "private verification bundle (policy.onnx SHA-256 c209c498...c84ee102)",
+    "authoritative_sources": [
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/19",
+        "fact": "Measured wall-clock training time of 17,067.81 s (4.741 hours) for 24,000 iterations (30.75M simulation steps, 512 parallel environments, 6,484 MiB peak VRAM) on one consumer RTX 4070 Laptop GPU (8 GB) under Windows 11 + WSL2 over the 10,745-clip G1 library."
+      }
+    ],
+    "derivation": "17,067.81 s x 1 GPU / 3600 = 4.741 GPU hours.",
+    "notes": "Seed-0 consumer 8 GB laptop edition trained end-to-end on a physical RTX 4070 Laptop GPU (8 GB) using fp16 motion storage and expandable CUDA memory segments (22.82 MB ONNX, 0.811 ms single-thread CPU ORT P50)."
   }
 }

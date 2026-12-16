@@ -32,6 +32,11 @@ LINKS = {
     "nablamimic_repro": "https://github.com/OamIcs/NablaMimic",
     "blinkmimic_repro": "https://github.com/fuyichen0725/blinkmimic",
     "xmimic_repro": "https://github.com/nico-bohlinger/xmimic",
+    "cartan_mimic_pro": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic_guard": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic_lite": "https://github.com/EGalahad/sim2real/pull/19",
+    "cartan_mimic_laptop": "https://github.com/EGalahad/sim2real/pull/19",
 }
 POLICY_ORDER = (
     "partymimic_mlp",
@@ -54,6 +59,11 @@ POLICY_ORDER = (
     "nablamimic_repro",
     "blinkmimic_repro",
     "xmimic_repro",
+    "cartan_mimic_pro",
+    "cartan_mimic",
+    "cartan_mimic_guard",
+    "cartan_mimic_lite",
+    "cartan_mimic_laptop",
 )
 
 
