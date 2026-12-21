@@ -55,3 +55,28 @@
   GitHub.
 - Use normal `git` commands for local version control and pushes. Configure Git
   authentication through `gh auth setup-git`.
+
+## Leaderboard PR Submissions
+
+When preparing a pull request that adds a new policy to the G1 MotionDecode
+leaderboard:
+
+- **Training GPU Hours (`gpu_hours`)**: Proactively ask the author for training
+  compute details (GPU model, GPU count, wall-clock time, and total GPU hours)
+  and record them in both `assets/mimic_lite_cross_codebase_tracking_eval.csv`
+  and `docs/src/data/gpu_hours_provenance.json`.
+  - For author-submitted PRs, **the PR itself is an accepted authoritative
+    source** (`"kind": "pr_submission"`, pointing `url` to the PR URL and
+    recording the GPU model, count, and wall-clock derivation in `fact` /
+    `derivation`; see `cartan_mimic_pro` in
+    `docs/src/data/gpu_hours_provenance.json` for an example). You do **not**
+    need to wait for a published paper or external README to report GPU hours.
+  - Only leave `gpu_hours` blank (`"status": "not_reported"`) if the author
+    explicitly does not know or chooses not to disclose training compute.
+- **Snapshot & Tests**: Rebuild `docs/src/data/leaderboard.json` with
+  `scripts/tracking_experiment/build_leaderboard_data.py`, update
+  `tests/test_leaderboard_snapshot.py` as needed, and run the leaderboard and
+  observation unit tests before pushing.
+- **Reproducibility**: Include a downloadable ONNX/YAML inference bundle (or
+  verification instructions), SHA-256 checksums, and the exact
+  `run_motiondecode_eval.py` command in the PR description.
