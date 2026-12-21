@@ -6,6 +6,7 @@ English version: [README.md](./README.md)
 
 Full documentation: [https://haoyangweng.pages.dev/sim2real/](https://haoyangweng.pages.dev/sim2real/)
 
+> [!IMPORTANT]
 > **C++ 版本：** [Bolt Runtime（`boltrt`）](https://github.com/EGalahad/boltrt) 是这套部署栈的原生 C++
 > 版本：MuJoCo 和真机在同一个进程里切换，observation 模块化，直接加载同样的 policy 导出。
 > 文档：[haoyangweng.pages.dev/boltrt](https://haoyangweng.pages.dev/boltrt/)。

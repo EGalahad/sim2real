@@ -6,6 +6,7 @@ Chinese version: [README_zh.md](./README_zh.md)
 
 Full documentation: [https://haoyangweng.pages.dev/sim2real/](https://haoyangweng.pages.dev/sim2real/)
 
+> [!IMPORTANT]
 > **C++ version:** [Bolt Runtime (`boltrt`)](https://github.com/EGalahad/boltrt) is the native C++
 > successor of this stack: one process for MuJoCo and real robots, modular observations, and the same
 > policy exports. Documentation: [haoyangweng.pages.dev/boltrt](https://haoyangweng.pages.dev/boltrt/).
