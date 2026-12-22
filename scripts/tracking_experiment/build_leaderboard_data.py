@@ -40,6 +40,7 @@ LINKS = {
     "cartan_mimic_lite": "https://github.com/EGalahad/sim2real/pull/19",
     "cartan_mimic_laptop": "https://github.com/EGalahad/sim2real/pull/19",
     "exact": "https://github.com/qinghuan0/EXACT",
+    "qj4_t16000": "https://github.com/Tnsing/sim2real/tree/b06fb5848e3aa4def334c4f27846e12545536f70/scripts/tracking_experiment/qj4_t16000",
 }
 POLICY_ORDER = (
     "partymimic_mlp",
@@ -70,6 +71,7 @@ POLICY_ORDER = (
     "cartan_mimic_lite",
     "cartan_mimic_laptop",
     "exact",
+    "qj4_t16000",
 )
 
 
