@@ -27,4 +27,4 @@ cartan_mimic_laptop,CartanMimic-Laptop,,,,,,,,,,,,,,,,,,,,,,,,,,,,,4.741,https:/
 heft_harness,HEFT-Harness,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 anchor_1,Anchor 1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 exact,EXACT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-qj4_t16000,QJ4-T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.754442,https://github.com/Tnsing/sim2real/tree/b06fb5848e3aa4def334c4f27846e12545536f70/scripts/tracking_experiment/qj4_t16000
+qj4_t16000,QJ4-T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0.754442,https://github.com/EGalahad/sim2real/pull/21

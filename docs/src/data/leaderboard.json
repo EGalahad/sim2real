@@ -2503,7 +2503,7 @@
       },
       "gpuHours": {
         "mean": 0.754442,
-        "sourceUrl": "https://github.com/Tnsing/sim2real/tree/b06fb5848e3aa4def334c4f27846e12545536f70/scripts/tracking_experiment/qj4_t16000"
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/21"
       },
       "wristPos": {
         "datasets": {
