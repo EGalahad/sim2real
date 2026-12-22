@@ -459,5 +459,26 @@
     ],
     "derivation": "not allowed; leave blank until an authoritative public training-compute disclosure is published.",
     "notes": "Evaluated with CPU ONNX Runtime on the frozen MotionDecode G1 subsets (seed 0, initial_pause_s=0.0, root convention initial_xy_yaw_aligned_endpoint_xyz_v1)."
+  },
+  "partymimic_feedback": {
+    "display_name": "PartyMimic + Feedback",
+    "value_gpu_hours": 0.5219977040423288,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "Public PartyMimic G1 MLP with learned feedback",
+    "authoritative_sources": [
+      {
+        "kind": "official_readme",
+        "url": "https://github.com/Roboparty/PartyMimic#readme",
+        "fact": "Parent checkpoint uses the 31 min single RTX 4090 budget reported for partymimic_mlp in this file."
+      },
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/Tnsing/sim2real/tree/49596747503e44300e7918693477f593d60494d9/scripts/tracking_experiment/partymimic_feedback",
+        "fact": "Fitting the feedback parameters took 19.192 s on one RTX 4090 for 400 updates with a batch of 256."
+      }
+    ],
+    "derivation": "31 min / 60 + 19.191735 s / 3600 on one RTX 4090 per stage.",
+    "notes": "Includes the parent checkpoint and final feedback fit. CPU trajectory collection, CPU temporal calibration, evaluation and development repetitions are excluded."
   }
 }

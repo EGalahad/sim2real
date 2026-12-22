@@ -20,8 +20,8 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 28
-    assert len(page) == 28
+    assert len(source) == 29
+    assert len(page) == 29
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
@@ -30,6 +30,7 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         "anchor_1",
         "grit_v0_0_1",
         "partymimic_mlp",
+        "partymimic_feedback",
         "supermimic_repro",
         "nablamimic_repro",
         "blinkmimic_repro",
@@ -202,3 +203,11 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     )
     assert exact["metrics"]["gpuHours"]["mean"] is None
     assert all(exact["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    feedback = next(row for row in page if row["key"] == "partymimic_feedback")
+    assert feedback["name"] == "PartyMimic + Feedback"
+    errors = feedback["metrics"]["bodyPos"]["datasets"]
+    assert math.isclose((errors["locomotion"] + errors["manipulation"]) / 2, 22.594295094798632)
+    assert math.isclose(feedback["metrics"]["progress"]["datasets"]["locomotion"], 99.33721934369602)
+    assert math.isclose(feedback["metrics"]["progress"]["datasets"]["manipulation"], 100.0)
+    assert math.isclose(feedback["metrics"]["gpuHours"]["mean"], 31 / 60 + 19.191735 / 3600)

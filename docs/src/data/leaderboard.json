@@ -2462,5 +2462,93 @@
         }
       }
     }
+  },
+  {
+    "key": "partymimic_feedback",
+    "name": "PartyMimic + Feedback",
+    "url": "https://github.com/Tnsing/sim2real/tree/49596747503e44300e7918693477f593d60494d9/scripts/tracking_experiment/partymimic_feedback",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 23.303752846550196,
+          "manipulation": 21.884837343047064,
+          "ground": 81.29713535308838,
+          "dance": 33.96585751324892,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.05445217497181147,
+          "manipulation": 0.05688142194412649,
+          "ground": 0.34184272289276124,
+          "dance": 0.10786969773471355,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.8939093319933555,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 0.5219977040423288,
+        "sourceUrl": "https://github.com/Tnsing/sim2real/tree/49596747503e44300e7918693477f593d60494d9/scripts/tracking_experiment/partymimic_feedback"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 22.67473533283919,
+          "manipulation": 21.32150441563378,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.06298639359883965,
+          "manipulation": 0.06410998579425116,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.9462057114484057,
+          "manipulation": 1.95361135190522,
+          "ground": 1.5119147517430211,
+          "dance": 1.787354715276304,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 99.33721934369602,
+          "manipulation": 100.0,
+          "ground": 93.76059798247466,
+          "dance": 95.68448542010309,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
   }
 ]
