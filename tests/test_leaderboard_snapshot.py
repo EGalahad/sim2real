@@ -20,8 +20,8 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 28
-    assert len(page) == 28
+    assert len(source) == 29
+    assert len(page) == 29
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
@@ -40,6 +40,7 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         "cartan_mimic_lite",
         "cartan_mimic_laptop",
         "exact",
+        "qj4_t16000",
     } <= {row["key"] for row in page}
     assert [row["key"] for row in page][:3] == ["partymimic_mlp", "supermimic_repro", "mimic_lite_v1_1"]
     assert {row["key"] for row in page} <= {
@@ -202,3 +203,19 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     )
     assert exact["metrics"]["gpuHours"]["mean"] is None
     assert all(exact["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    qj4 = next(row for row in page if row["key"] == "qj4_t16000")
+    assert qj4["name"] == "QJ4-T"
+    metrics = qj4["metrics"]
+    body = metrics["bodyPos"]["datasets"]
+    assert math.isclose(body["locomotion"], 22.13731120573357)
+    assert math.isclose(body["manipulation"], 19.230845597727846)
+    assert math.isclose(body["ground"], 83.21366216987372)
+    assert math.isclose(body["dance"], 31.51697781868279)
+    assert math.isclose(metrics["progress"]["datasets"]["locomotion"], 98.90788015014573)
+    assert math.isclose(metrics["progress"]["datasets"]["manipulation"], 98.53004299285764)
+    assert math.isclose(metrics["globalRoot"]["datasets"]["locomotion"], 0.957910270971173)
+    assert math.isclose(metrics["trackingReturn"]["datasets"]["manipulation"], 1.907456385581611)
+    assert math.isclose(metrics["gpuHours"]["mean"], 0.754442)
+    assert metrics["gpuHours"]["sourceUrl"] == source["qj4_t16000"]["gpu_hours_url"]
+    assert all(body[split] is None for split in ("lafan", "phuma", "root90"))

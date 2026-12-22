@@ -459,5 +459,21 @@
     ],
     "derivation": "not allowed; leave blank until an authoritative public training-compute disclosure is published.",
     "notes": "Evaluated with CPU ONNX Runtime on the frozen MotionDecode G1 subsets (seed 0, initial_pause_s=0.0, root convention initial_xy_yaw_aligned_endpoint_xyz_v1)."
+  },
+  "qj4_t16000": {
+    "display_name": "QJ4-T",
+    "value_gpu_hours": 0.754442,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "QJ4-T G1, 16,000 updates plus the bilateral correction network",
+    "authoritative_sources": [
+      {
+        "kind": "official_readme",
+        "url": "https://github.com/Tnsing/sim2real/tree/b06fb5848e3aa4def334c4f27846e12545536f70/scripts/tracking_experiment/qj4_t16000",
+        "fact": "The author reports one NVIDIA GeForce RTX 4090 (24 GB) for the initial training (1830.215 s), resumed training (853.508 s) and correction fit (32.268 s)."
+      }
+    ],
+    "derivation": "1 GPU x (1830.215 + 853.508 + 32.268) s / 3600 = 0.754442 GPU hours, rounded to six decimal places.",
+    "notes": "Each interval spans log creation to last write. Includes startup, replay refill and repeated work after restart. Excludes CPU collection, CPU calibration, evaluation and separate development runs."
   }
 }
