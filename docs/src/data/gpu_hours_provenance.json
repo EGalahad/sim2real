@@ -474,7 +474,7 @@
       },
       {
         "kind": "pr_submission",
-        "url": "https://github.com/Tnsing/sim2real/tree/49596747503e44300e7918693477f593d60494d9/scripts/tracking_experiment/partymimic_feedback",
+        "url": "https://github.com/EGalahad/sim2real/pull/20",
         "fact": "Fitting the feedback parameters took 19.192 s on one RTX 4090 for 400 updates with a batch of 256."
       }
     ],
