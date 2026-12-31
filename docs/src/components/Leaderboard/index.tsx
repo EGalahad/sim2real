@@ -123,6 +123,82 @@ function toggleSet<T>(current: Set<T>, value: T): Set<T> {
   return next.size ? next : current;
 }
 
+function sameSet<T>(left: Set<T>, right: Set<T>): boolean {
+  if (left.size !== right.size) return false;
+  for (const item of left) {
+    if (!right.has(item)) return false;
+  }
+  return true;
+}
+
+function parseParamTokens(params: URLSearchParams, keys: string[]): string[] {
+  const tokens: string[] = [];
+  for (const key of keys) {
+    for (const raw of params.getAll(key)) {
+      for (const part of raw.split(',')) {
+        const trimmed = part.trim();
+        if (trimmed) tokens.push(trimmed);
+      }
+    }
+  }
+  return tokens;
+}
+
+const policyLookup = new Map<string, string>();
+for (const row of data as Row[]) {
+  policyLookup.set(row.key.toLowerCase(), row.key);
+  policyLookup.set(row.name.toLowerCase(), row.key);
+}
+const metricLookup = new Map<string, MetricKey>(
+  columns.map((column) => [column.key.toLowerCase(), column.key]),
+);
+const datasetLookup = new Map<string, DatasetKey>(
+  datasets.map((dataset) => [dataset.key.toLowerCase(), dataset.key]),
+);
+
+function parsePoliciesFromSearch(search: string): Set<string> | null {
+  const params = new URLSearchParams(search);
+  const tokens = parseParamTokens(params, ['policies', 'policy']);
+  if (!tokens.length) return null;
+  const resolved = new Set<string>();
+  for (const token of tokens) {
+    const match = policyLookup.get(token.toLowerCase());
+    if (match) resolved.add(match);
+  }
+  return resolved.size ? resolved : null;
+}
+
+function parseMetricsFromSearch(search: string): Set<MetricKey> | null {
+  const params = new URLSearchParams(search);
+  const tokens = parseParamTokens(params, ['metrics', 'metric']);
+  if (!tokens.length) return null;
+  const resolved = new Set<MetricKey>();
+  for (const token of tokens) {
+    const match = metricLookup.get(token.toLowerCase());
+    if (match) resolved.add(match);
+  }
+  return resolved.size ? resolved : null;
+}
+
+function parseDatasetsFromSearch(search: string): Set<DatasetKey> | null {
+  const params = new URLSearchParams(search);
+  const tokens = parseParamTokens(params, ['datasets', 'dataset']);
+  if (!tokens.length) return null;
+  const resolved = new Set<DatasetKey>();
+  for (const token of tokens) {
+    const match = datasetLookup.get(token.toLowerCase());
+    if (match) resolved.add(match);
+  }
+  return resolved.size ? resolved : null;
+}
+
+function parseSortFromSearch(search: string): MetricKey | null {
+  const params = new URLSearchParams(search);
+  const raw = params.get('sort')?.trim().toLowerCase();
+  if (!raw) return null;
+  return metricLookup.get(raw) ?? null;
+}
+
 function DatasetSelector({
   className,
   label,
@@ -364,10 +440,43 @@ export default function Leaderboard({locale = 'en'}: {locale?: 'en' | 'zh'}) {
   const [selectedPolicies, setSelectedPolicies] = useState(defaultPolicies);
   const [selectedMetrics, setSelectedMetrics] = useState(defaultMetrics);
   const [selectedDatasets, setSelectedDatasets] = useState(defaultDatasets);
+  const skipFirstUrlSyncRef = useRef(true);
   const plotStageRef = useRef<HTMLDivElement>(null);
   const plotRef = useRef<HTMLElement>(null);
   const tableStageRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const {search} = window.location;
+    const urlPolicies = parsePoliciesFromSearch(search);
+    if (urlPolicies) setSelectedPolicies(urlPolicies);
+    const urlMetrics = parseMetricsFromSearch(search);
+    if (urlMetrics) setSelectedMetrics(urlMetrics);
+    const urlDatasets = parseDatasetsFromSearch(search);
+    if (urlDatasets) setSelectedDatasets(urlDatasets);
+    const urlSort = parseSortFromSearch(search);
+    if (urlSort) setSortKey(urlSort);
+  }, []);
+
+  useEffect(() => {
+    if (skipFirstUrlSyncRef.current) {
+      skipFirstUrlSyncRef.current = false;
+      return;
+    }
+    const params = new URLSearchParams(window.location.search);
+    params.delete('policy');
+    if (sameSet(selectedPolicies, defaultPolicies)) {
+      params.delete('policies');
+    } else {
+      const ordered = (data as Row[])
+        .map((row) => row.key)
+        .filter((key) => selectedPolicies.has(key));
+      params.set('policies', ordered.join(','));
+    }
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+    window.history.replaceState(null, '', nextUrl);
+  }, [selectedPolicies]);
   const text = copy[locale];
   const exportComparison = async () => {
     setExporting(true);
