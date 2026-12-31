@@ -20,8 +20,8 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 28
-    assert len(page) == 28
+    assert len(source) == 29
+    assert len(page) == 29
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
@@ -40,6 +40,7 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         "cartan_mimic_lite",
         "cartan_mimic_laptop",
         "exact",
+        "heuristic_1",
     } <= {row["key"] for row in page}
     assert [row["key"] for row in page][:3] == ["partymimic_mlp", "supermimic_repro", "mimic_lite_v1_1"]
     assert {row["key"] for row in page} <= {
@@ -202,3 +203,21 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     )
     assert exact["metrics"]["gpuHours"]["mean"] is None
     assert all(exact["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    heuristic_1 = next(row for row in page if row["key"] == "heuristic_1")
+    assert heuristic_1["name"] == "heuristic 1"
+    assert heuristic_1["url"] == "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306"
+    assert math.isclose(
+        heuristic_1["metrics"]["bodyPos"]["datasets"]["locomotion"],
+        float(motiondecode["heuristic_1", "locomotion"]["body_pos_m"]) * 1000.0,
+    )
+    assert math.isclose(
+        heuristic_1["metrics"]["bodyPos"]["datasets"]["manipulation"],
+        float(motiondecode["heuristic_1", "manipulation"]["body_pos_m"]) * 1000.0,
+    )
+    assert math.isclose(
+        heuristic_1["metrics"]["globalRoot"]["datasets"]["locomotion"],
+        float(motiondecode["heuristic_1", "locomotion"]["global_root_m"]),
+    )
+    assert heuristic_1["metrics"]["gpuHours"]["mean"] is None
+    assert all(heuristic_1["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))

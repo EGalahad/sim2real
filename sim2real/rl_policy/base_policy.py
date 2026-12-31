@@ -207,6 +207,7 @@ class BasePolicy:
 
     def setup_policy(self, model_path):
         runtime_module = build_inference_module(model_path, self.inference_backend)
+        self.runtime_module = runtime_module
         runtime_label = self.inference_backend
         if self.inference_backend == "tensorrt":
             runtime_label = (
@@ -257,6 +258,8 @@ class BasePolicy:
 
     def reset(self):
         self.state_dict["paused"] = True
+        if hasattr(self, "runtime_module") and hasattr(self.runtime_module, "reset"):
+            self.runtime_module.reset()
         [reset_callback() for reset_callback in self.reset_callbacks]
 
     def update(self):

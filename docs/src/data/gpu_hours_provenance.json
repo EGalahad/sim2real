@@ -459,5 +459,21 @@
     ],
     "derivation": "not allowed; leave blank until an authoritative public training-compute disclosure is published.",
     "notes": "Evaluated with CPU ONNX Runtime on the frozen MotionDecode G1 subsets (seed 0, initial_pause_s=0.0, root convention initial_xy_yaw_aligned_endpoint_xyz_v1)."
+  },
+  "heuristic_1": {
+    "display_name": "heuristic 1",
+    "value_gpu_hours": null,
+    "status": "not_reported",
+    "confidence": "unknown",
+    "policy_family_match": "G1-Boneseed-tracker C11 heuristic controller (g1.c SHA-256 609c61ee...afa24d)",
+    "authoritative_sources": [
+      {
+        "kind": "author_post",
+        "url": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306",
+        "fact": "Author post describes a ~8h agent-driven offline tuning run producing a pure C11 heuristic G1 tracker with no neural network; standardized RL training GPU-hours are not reported."
+      }
+    ],
+    "derivation": "not applicable / leave blank; offline derivative-free parameter tuning without a reported GPU-hour total.",
+    "notes": "Evaluated via compiled C11 shared library (g1.c) on the frozen MotionDecode G1 subsets (seed 0, initial_pause_s=0.0, root convention initial_xy_yaw_aligned_endpoint_xyz_v1)."
   }
 }

@@ -2462,5 +2462,93 @@
         }
       }
     }
+  },
+  {
+    "key": "heuristic_1",
+    "name": "heuristic 1",
+    "url": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 39.74024846684188,
+          "manipulation": 29.844547311464947,
+          "ground": 174.49848682930073,
+          "dance": 51.18778203614056,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.14659955189563334,
+          "manipulation": 0.08822714036796242,
+          "ground": 0.7391384184360504,
+          "dance": 0.2103272018954158,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 2.010420317051108,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": null,
+        "sourceUrl": null
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 50.32616835087538,
+          "manipulation": 27.123572401857626,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.16202389961108565,
+          "manipulation": 0.0858455259197702,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.5691755038102064,
+          "manipulation": 1.8092923654623245,
+          "ground": 0.8590474778662756,
+          "dance": 0.8659746371402948,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 86.2675102687971,
+          "manipulation": 95.27289034215376,
+          "ground": 66.980057797672,
+          "dance": 52.046820966895815,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
   }
 ]
