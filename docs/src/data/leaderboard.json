@@ -2550,5 +2550,93 @@
         }
       }
     }
+  },
+  {
+    "key": "hl22",
+    "name": "Heuristic Learning By Codex and Gemini",
+    "url": "https://github.com/Benson722/sim2real/tree/13096e0038d31693fe185a79a71c1f5d6e9babaa/experiments/hl_motiondecode",
+    "metrics": {
+      "bodyPos": {
+        "datasets": {
+          "locomotion": 9.251731698168442,
+          "manipulation": 10.516317561268806,
+          "ground": 19.940129962439336,
+          "dance": 9.258929081261158,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "bodyOri": {
+        "datasets": {
+          "locomotion": 0.03971683580894023,
+          "manipulation": 0.04567658412270248,
+          "ground": 0.07193593668440977,
+          "dance": 0.04327900130301714,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "globalRoot": {
+        "datasets": {
+          "locomotion": 0.053692332251521466,
+          "manipulation": null,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "gpuHours": {
+        "mean": 0.0,
+        "sourceUrl": "https://github.com/Benson722/sim2real/blob/13096e0038d31693fe185a79a71c1f5d6e9babaa/experiments/hl_motiondecode/hl22/provenance.json"
+      },
+      "wristPos": {
+        "datasets": {
+          "locomotion": 4.658938363718335,
+          "manipulation": 3.4832040134157674,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "wristOri": {
+        "datasets": {
+          "locomotion": 0.019189129504957235,
+          "manipulation": 0.02030056311438481,
+          "ground": null,
+          "dance": null,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "trackingReturn": {
+        "datasets": {
+          "locomotion": 1.973705628129455,
+          "manipulation": 1.9646408122796242,
+          "ground": 1.9095915957489176,
+          "dance": 1.9603657460336794,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      },
+      "progress": {
+        "datasets": {
+          "locomotion": 100.0,
+          "manipulation": 100.0,
+          "ground": 100.0,
+          "dance": 100.0,
+          "lafan": null,
+          "phuma": null,
+          "root90": null
+        }
+      }
+    }
   }
 ]

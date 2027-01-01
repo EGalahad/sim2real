@@ -28,3 +28,4 @@ heft_harness,HEFT-Harness,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 anchor_1,Anchor 1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 exact,EXACT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 heuristic_1,heuristic 1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+hl22,Heuristic Learning By Codex and Gemini,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,https://github.com/Benson722/sim2real/blob/13096e0038d31693fe185a79a71c1f5d6e9babaa/experiments/hl_motiondecode/hl22/provenance.json
