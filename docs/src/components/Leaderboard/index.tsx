@@ -249,6 +249,46 @@ type ComparisonOptions = {
   locale: 'en' | 'zh';
 };
 
+const legendFont = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
+const legendInset = 28;
+const legendLabelOffset = 26;
+const legendLineHeight = 16;
+
+function layoutLegend(ctx: CanvasRenderingContext2D, policies: Row[], maxWidth: number) {
+  ctx.font = legendFont;
+  let x = 0;
+  let y = 0;
+  let width = 0;
+  let height = 0;
+  const items = policies.map((row) => {
+    const itemWidth = legendLabelOffset + Math.ceil(ctx.measureText(row.name).width);
+    if (x > 0 && x + itemWidth > maxWidth) {
+      x = 0;
+      y = height;
+    }
+    // Only split a name if it cannot fit on a row of its own.
+    const lines = [row.name];
+    if (itemWidth > maxWidth) {
+      const [first, ...words] = row.name.split(' ');
+      lines[0] = first;
+      for (const word of words) {
+        const next = `${lines[lines.length - 1]} ${word}`;
+        if (ctx.measureText(next).width + legendLabelOffset <= maxWidth) {
+          lines[lines.length - 1] = next;
+        } else {
+          lines.push(word);
+        }
+      }
+    }
+    const item = {row, lines, x, y};
+    width = Math.max(width, x + Math.min(itemWidth, maxWidth));
+    height = Math.max(height, y + 30 + (lines.length - 1) * legendLineHeight);
+    x += itemWidth + 20;
+    return item;
+  });
+  return {items, width, height};
+}
+
 // Both preview and download use the same filtering, scales, colors and labels.
 function drawComparison(
   canvas: HTMLCanvasElement,
@@ -259,32 +299,35 @@ function drawComparison(
 ) {
   const policies = rows.filter((row) => selectedPolicies.has(row.key));
   const metrics = columns.filter((column) => selectedMetrics.has(column.key));
-  const legendCellWidth = exportPlot ? 220 : 175;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const previewWidth = Math.max(240, targetWidth);
   // Downloads keep both metrics and the legend in a single row.
+  const legend = layoutLegend(ctx, policies, exportPlot ? Infinity : previewWidth - 2 * legendInset);
   const width = exportPlot
     ? Math.max(
       32 + metrics.length * Math.max(320, policies.length * 36 + 80),
-      56 + policies.length * legendCellWidth,
+      2 * legendInset + legend.width,
     )
-    : Math.max(240, targetWidth);
+    : previewWidth;
   const compact = !exportPlot && width < 600;
-  const panelColumns = exportPlot ? metrics.length : compact
-    ? Math.min(2, metrics.length)
-    : Math.max(1, Math.floor((width - 32) / 270));
+  const leftInset = compact ? 12 : 58;
+  const rightInset = compact ? 8 : 14;
+  // Leave room for vertical labels when comparing many policies.
+  const minPanelWidth = Math.max(compact ? 100 : 270, leftInset + rightInset + policies.length * (compact ? 9 : 12));
+  const availableColumns = Math.max(1, Math.floor((width - 32) / minPanelWidth));
+  const panelColumns = exportPlot ? metrics.length : Math.min(metrics.length, compact ? 2 : Infinity, availableColumns);
   const panelRows = Math.ceil(metrics.length / panelColumns);
   const panelWidth = (width - 32) / panelColumns;
-  const legendRows = exportPlot ? 1 : Math.ceil(policies.length / Math.max(1, Math.floor((width - 32) / legendCellWidth)));
-  const footerHeight = 45 + legendRows * 30;
-  const panelHeight = exportPlot ? 340 : Math.max(1, (targetHeight - footerHeight) / panelRows);
+  const footerHeight = 45 + legend.height;
+  const panelHeight = exportPlot ? 340 : Math.max(100, (targetHeight - footerHeight) / panelRows);
   const legendTop = panelRows * panelHeight + 30;
-  const height = legendTop + 15 + legendRows * 30;
+  const height = legendTop + 15 + legend.height;
   const ratio = exportPlot ? 2 : window.devicePixelRatio || 1;
   canvas.width = width * ratio;
   canvas.height = height * ratio;
   canvas.style.width = `${width}px`;
   canvas.style.height = `${height}px`;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
   ctx.scale(ratio, ratio);
   ctx.fillStyle = '#f4f2ec';
   ctx.fillRect(0, 0, width, height);
@@ -305,8 +348,8 @@ function drawComparison(
     const top = rowTop + Math.min(54, panelHeight * .25);
     const bottom = rowTop + panelHeight - Math.min(36, panelHeight * .12);
     const chartHeight = bottom - top;
-    const plotLeft = x0 + (compact ? 12 : 58);
-    const plotRight = x0 + panelWidth - (compact ? 8 : 14);
+    const plotLeft = x0 + leftInset;
+    const plotRight = x0 + panelWidth - rightInset;
     const values = policies
       .map((row) => metricValue(row, metric.key, selectedDatasets))
       .filter((value): value is number => value != null && value > 0);
@@ -328,7 +371,7 @@ function drawComparison(
     );
     ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
     const tickCount = logScale ? logMaximumExponent - logMinimumExponent : 4;
-    if (compact) {
+    if (compact || (logScale && !values.length)) {
       ctx.strokeStyle = '#171913';
       ctx.beginPath(); ctx.moveTo(plotLeft, bottom); ctx.lineTo(plotRight, bottom); ctx.stroke();
     } else {
@@ -347,13 +390,38 @@ function drawComparison(
     }
     const slot = (plotRight - plotLeft) / policies.length;
     const barWidth = Math.min(34, slot * 0.62);
+    const drawVerticalLabel = (text: string, x: number, y: number) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(-Math.PI / 2);
+      ctx.textAlign = 'left';
+      if (compact) ctx.font = '9px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.fillText(text, 0, compact ? 3 : 4);
+      ctx.restore();
+    };
     policies.forEach((row, policyIndex) => {
       const value = metricValue(row, metric.key, selectedDatasets);
       const x = plotLeft + slot * policyIndex + (slot - barWidth) / 2;
-      if (value == null) {
-        ctx.fillStyle = '#7b7d76';
-        ctx.textAlign = 'center';
-        ctx.fillText('n/a', x + barWidth / 2, bottom - 8);
+      const center = x + barWidth / 2;
+      if (value == null || (logScale && value === 0)) {
+        // Zero has no log coordinate. Distinguish it from missing data even on small screens.
+        if (value === 0) {
+          ctx.fillStyle = policyColor(rows.indexOf(row));
+          ctx.beginPath();
+          ctx.arc(center, bottom, Math.min(4, barWidth / 2), 0, 2 * Math.PI);
+          ctx.fill();
+          ctx.strokeStyle = '#171913';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        const label = value == null ? 'n/a' : formatValue(value, metric.digits);
+        ctx.fillStyle = value == null ? '#7b7d76' : '#171913';
+        if (slot < ctx.measureText(label).width + 6) {
+          drawVerticalLabel(label, center, bottom - 8);
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillText(label, center, bottom - 8);
+        }
         return;
       }
       const barRatio = logScale
@@ -369,30 +437,28 @@ function drawComparison(
       ctx.lineWidth = 1.5;
       ctx.strokeRect(x, y, barWidth, barHeight);
       if (!compact) {
-        ctx.save();
-        ctx.translate(x + barWidth / 2, Math.max(top + 12, y - 7));
-        ctx.rotate(-Math.PI / 2);
         ctx.fillStyle = '#171913';
-        ctx.textAlign = 'left';
-        ctx.fillText(formatValue(value, metric.digits), 0, 4);
-        ctx.restore();
+        drawVerticalLabel(formatValue(value, metric.digits), center, Math.max(top + 12, y - 7));
       }
     });
   });
 
-  const perRow = exportPlot ? policies.length : Math.max(1, Math.floor((width - 32) / legendCellWidth));
-  const legendLeft = exportPlot ? (width - policies.length * legendCellWidth) / 2 : 28;
-  policies.forEach((row, index) => {
-    const x = legendLeft + (index % perRow) * legendCellWidth;
-    const y = legendTop + Math.floor(index / perRow) * 30;
+  const legendLeft = exportPlot ? (width - legend.width) / 2 : legendInset;
+  const maxLabelWidth = width - 2 * legendInset - legendLabelOffset;
+  ctx.font = legendFont;
+  ctx.textAlign = 'left';
+  legend.items.forEach((item) => {
+    const {row, lines} = item;
+    const x = legendLeft + item.x;
+    const y = legendTop + item.y;
     ctx.fillStyle = policyColor(rows.indexOf(row));
     ctx.fillRect(x, y - 13, 18, 18);
     ctx.strokeStyle = '#171913';
     ctx.strokeRect(x, y - 13, 18, 18);
     ctx.fillStyle = '#171913';
-    ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.textAlign = 'left';
-    ctx.fillText(row.name, x + 26, y + 1);
+    lines.forEach((line, index) => {
+      ctx.fillText(line, x + legendLabelOffset, y + 1 + index * legendLineHeight, maxLabelWidth);
+    });
   });
 }
 

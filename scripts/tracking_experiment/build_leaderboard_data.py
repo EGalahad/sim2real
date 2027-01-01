@@ -41,6 +41,7 @@ LINKS = {
     "cartan_mimic_laptop": "https://github.com/EGalahad/sim2real/pull/19",
     "exact": "https://github.com/qinghuan0/EXACT",
     "heuristic_1": "https://x.com/Cr8Br0ze_MZC/status/2138501569880752306",
+    "hl22": "https://github.com/Benson722/sim2real/tree/13096e0038d31693fe185a79a71c1f5d6e9babaa/experiments/hl_motiondecode",
 }
 POLICY_ORDER = (
     "partymimic_mlp",
@@ -72,6 +73,7 @@ POLICY_ORDER = (
     "cartan_mimic_laptop",
     "exact",
     "heuristic_1",
+    "hl22",
 )
 
 

@@ -20,8 +20,8 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         }
     page = json.loads((ROOT / "docs/src/data/leaderboard.json").read_text())
 
-    assert len(source) == 29
-    assert len(page) == 29
+    assert len(source) == 30
+    assert len(page) == 30
     assert {
         "mimic_lite_v1_1",
         "mimic_lite_ppo",
@@ -41,6 +41,7 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
         "cartan_mimic_laptop",
         "exact",
         "heuristic_1",
+        "hl22",
     } <= {row["key"] for row in page}
     assert [row["key"] for row in page][:3] == ["partymimic_mlp", "supermimic_repro", "mimic_lite_v1_1"]
     assert {row["key"] for row in page} <= {
@@ -221,3 +222,19 @@ def test_leaderboard_snapshot_preserves_legacy_and_adds_motiondecode() -> None:
     )
     assert heuristic_1["metrics"]["gpuHours"]["mean"] is None
     assert all(heuristic_1["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))
+
+    hl22 = next(row for row in page if row["key"] == "hl22")
+    assert hl22["name"] == "Heuristic Learning By Codex and Gemini"
+    assert hl22["url"].startswith("https://github.com/Benson722/sim2real/tree/")
+    assert hl22["metrics"]["gpuHours"]["mean"] == 0.0
+    assert hl22["metrics"]["gpuHours"]["sourceUrl"] == source["hl22"]["gpu_hours_url"]
+    for dataset, count in (("locomotion", 80), ("manipulation", 48), ("ground", 60), ("dance", 40)):
+        measurement = motiondecode["hl22", dataset]
+        assert int(measurement["count"]) == count
+        assert hl22["metrics"]["progress"]["datasets"][dataset] == 100.0
+        assert math.isclose(
+            hl22["metrics"]["bodyPos"]["datasets"][dataset],
+            float(measurement["body_pos_m"]) * 1000.0,
+        )
+    assert math.isclose(hl22["metrics"]["globalRoot"]["datasets"]["locomotion"], 0.053692332251521466)
+    assert all(hl22["metrics"]["bodyPos"]["datasets"][split] is None for split in ("lafan", "phuma", "root90"))

@@ -475,5 +475,21 @@
     ],
     "derivation": "not applicable / leave blank; offline derivative-free parameter tuning without a reported GPU-hour total.",
     "notes": "Evaluated via compiled C11 shared library (g1.c) on the frozen MotionDecode G1 subsets (seed 0, initial_pause_s=0.0, root convention initial_xy_yaw_aligned_endpoint_xyz_v1)."
+  },
+  "hl22": {
+    "display_name": "Heuristic Learning By Codex and Gemini",
+    "value_gpu_hours": 0.0,
+    "status": "measured",
+    "confidence": "high",
+    "policy_family_match": "HL22, G1 sensor feedback and model-predictive whole-body controller",
+    "authoritative_sources": [
+      {
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/22",
+        "fact": "HL22 uses no neural network training. The controller and MuJoCo evaluations ran on an Intel Core i7-13700K CPU. The ONNX graph contains one Identity operator and no learned weights."
+      }
+    ],
+    "derivation": "No training GPU model. 0 training GPUs \u00d7 0 training hours = 0 GPU hours.",
+    "notes": "The agent iterated on controller code using feedback from public motions. The figure excludes CPU evaluation, inference by coding assistants and replay rendering. This is a simulation result."
   }
 }
