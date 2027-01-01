@@ -2591,7 +2591,7 @@
       },
       "gpuHours": {
         "mean": 0.0,
-        "sourceUrl": "https://github.com/Benson722/sim2real/blob/13096e0038d31693fe185a79a71c1f5d6e9babaa/experiments/hl_motiondecode/hl22/provenance.json"
+        "sourceUrl": "https://github.com/EGalahad/sim2real/pull/22"
       },
       "wristPos": {
         "datasets": {

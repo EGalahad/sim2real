@@ -484,8 +484,8 @@
     "policy_family_match": "HL22, G1 sensor feedback and model-predictive whole-body controller",
     "authoritative_sources": [
       {
-        "kind": "official_repo",
-        "url": "https://github.com/Benson722/sim2real/blob/13096e0038d31693fe185a79a71c1f5d6e9babaa/experiments/hl_motiondecode/hl22/provenance.json",
+        "kind": "pr_submission",
+        "url": "https://github.com/EGalahad/sim2real/pull/22",
         "fact": "HL22 uses no neural network training. The controller and MuJoCo evaluations ran on an Intel Core i7-13700K CPU. The ONNX graph contains one Identity operator and no learned weights."
       }
     ],
